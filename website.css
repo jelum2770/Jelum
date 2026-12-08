@@ -1,0 +1,326 @@
+/* =====================================================================
+   AI Scam Awareness – site-wide style sheet
+   Paste into: WordPress dashboard → Appearance → Customize → Additional CSS
+   Works with Astra + Elementor Free (no Pro features needed).
+   ===================================================================== */
+
+/* 1. Fonts ------------------------------------------------------------
+   Source Serif 4 for headings (warm, readable, trustworthy)
+   Source Sans 3 for everything else (clear at large sizes)          */
+@import url('https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap');
+
+/* 2. Design tokens ---------------------------------------------------- */
+:root {
+  --asa-ink:        #1E2B3A;  /* deep navy – headings, nav, footer   */
+  --asa-text:       #2E2E2E;  /* body text (12:1 contrast on white)  */
+  --asa-muted:      #5A5F66;  /* captions, small print               */
+  --asa-orange:     #D9531E;  /* logo bird orange – buttons, accents */
+  --asa-orange-dk:  #A63C10;  /* links + button hover (AA on white)  */
+  --asa-sand:       #F7F1E8;  /* soft section background             */
+  --asa-line:       #E6DDD0;  /* borders, dividers                   */
+  --asa-white:      #FFFFFF;
+
+  --asa-serif: 'Source Serif 4', Georgia, 'Times New Roman', serif;
+  --asa-sans:  'Source Sans 3', 'Segoe UI', Arial, sans-serif;
+
+  --asa-radius: 10px;
+  --asa-space:  clamp(2rem, 4vw, 3.25rem);  /* one section's vertical rhythm */
+  --asa-max:    1120px;                      /* content width */
+}
+
+/* 3. Base text – one font, one size, one color everywhere ------------- */
+body,
+body .elementor,
+body .elementor p,
+body .elementor li,
+body .elementor-widget-text-editor,
+body .e-link-in-bio__description {
+  font-family: var(--asa-sans) !important;
+  font-size: 1.1875rem !important;      /* 19px – easier for older eyes */
+  line-height: 1.6 !important;
+  color: var(--asa-text) !important;
+  font-style: normal;
+  letter-spacing: 0;
+}
+body .elementor p { margin: 0 0 1em; }
+body .elementor p:last-child { margin-bottom: 0; }
+body .elementor ul { margin: 0 0 1em 1.25em; padding: 0; }
+body .elementor li { margin-bottom: .35em; }
+
+/* 4. Headings – one family, a fixed scale, no ad-hoc styling --------- */
+body .elementor h1, body .elementor h2, body .elementor h3, body .elementor h4,
+body .elementor .elementor-heading-title,
+body .elementor .e-heading-base,
+body .e-link-in-bio__heading {
+  font-family: var(--asa-serif) !important;
+  color: var(--asa-ink) !important;
+  font-weight: 700 !important;
+  font-style: normal !important;
+  text-decoration: none !important;
+  line-height: 1.2 !important;
+  letter-spacing: -0.01em;
+  margin: 0 0 .5em !important;
+}
+body .elementor h1 { font-size: clamp(2rem, 3.6vw, 2.75rem) !important; }
+body .elementor h2 { font-size: clamp(1.6rem, 2.6vw, 2.05rem) !important; }
+body .elementor h3,
+body .e-link-in-bio__title { font-size: 1.35rem !important; }
+body .elementor h4 { font-size: 1.15rem !important; }
+
+/* 5. Links ------------------------------------------------------------ */
+body .elementor a:not(.elementor-button):not(.e-link-in-bio__cta) {
+  color: var(--asa-orange-dk) !important;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+  text-decoration-thickness: 1px;
+}
+body .elementor a:not(.elementor-button):hover { text-decoration-thickness: 2px; }
+body .elementor strong, body .elementor b { font-weight: 700; color: var(--asa-ink); }
+
+/* 6. Buttons – one style for Elementor, WPForms, Quiz, About CTAs ---- */
+body .elementor .elementor-button,
+body .e-link-in-bio__cta,
+body .wpforms-container button[type="submit"],
+body .wpforms-container .wpforms-submit,
+body [id^="ays-quiz-container"] input[type="button"],
+body [id^="ays-quiz-container"] .ays_restart_button {
+  font-family: var(--asa-sans) !important;
+  font-size: 1.05rem !important;
+  font-weight: 600 !important;
+  line-height: 1.2 !important;
+  background: var(--asa-orange) !important;
+  color: var(--asa-white) !important;
+  border: 0 !important;
+  border-radius: 999px !important;
+  padding: .85em 1.6em !important;
+  box-shadow: none !important;
+  text-decoration: none !important;
+  transition: background .15s ease;
+}
+body .elementor .elementor-button:hover,
+body .e-link-in-bio__cta:hover,
+body .wpforms-container .wpforms-submit:hover,
+body [id^="ays-quiz-container"] input[type="button"]:hover {
+  background: var(--asa-orange-dk) !important;
+}
+body .elementor .elementor-button .elementor-button-text,
+body .e-link-in-bio__cta-text {
+  color: inherit !important; font: inherit !important;
+  background: transparent !important; padding: 0 !important; border: 0 !important;
+}
+
+/* 7. Layout + white space -------------------------------------------- */
+/* Astra: remove the extra gap above/below Elementor pages */
+.ast-plain-container.ast-no-sidebar #primary,
+.ast-page-builder-template .site-content > .ast-container { margin: 0 !important; padding: 0 !important; }
+.ast-plain-container .entry-header, .elementor-page .entry-header { display: none; }
+
+/* Keep content to a comfortable reading width */
+body .elementor > .e-con,
+body .elementor > .e-parent > .e-con-inner {
+  max-width: var(--asa-max);
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+/* One consistent rhythm between top-level sections */
+body .elementor > .e-con {
+  padding: var(--asa-space) clamp(1.25rem, 4vw, 2rem) 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  min-height: 0 !important;
+}
+body .elementor > .e-con:last-child { padding-bottom: var(--asa-space) !important; }
+body .elementor .elementor-widget:not(:last-child) { margin-bottom: 0; }
+
+/* Hide containers that hold nothing (the four empty blocks on the homepage).
+   Deleting them in Elementor is still the cleaner fix – see the guide. */
+body .elementor .e-con:not(:has(img, svg, iframe, video, form, input, button,
+  h1, h2, h3, h4, h5, h6, p, li, a, .elementor-widget)) {
+  display: none !important;
+}
+
+/* Images: rounded, never stretched */
+body .elementor img { border-radius: var(--asa-radius); height: auto; max-width: 100%; }
+body .elementor .elementor-widget-image img,
+body .elementor .e-image-base { object-fit: cover; }
+
+/* One clean background. The lavender/pink fills were set widget-by-widget;
+   this clears them all. To give a section a soft sand band on purpose, add
+   the class  asa-band  in Elementor → Advanced → CSS Classes. */
+body .elementor .e-con,
+body .elementor .elementor-widget,
+body .elementor .elementor-widget-container {
+  background-color: transparent !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+body .elementor .e-con.asa-band { background-color: var(--asa-sand) !important; border-radius: var(--asa-radius); }
+
+/* 8. Header + navigation --------------------------------------------- */
+.site-header .main-header-bar,
+.ast-primary-header-bar {
+  background-color: var(--asa-ink);
+  background-blend-mode: multiply;   /* darkens the Andes photo so text is readable */
+}
+.site-header .site-title a,
+.site-header .site-title a:hover {
+  font-family: var(--asa-serif) !important;
+  font-weight: 700 !important;
+  color: var(--asa-white) !important;
+}
+.main-header-menu .menu-link,
+.ast-builder-menu .menu-item > .menu-link {
+  font-family: var(--asa-sans) !important;
+  font-size: 1rem !important;
+  font-weight: 600 !important;
+  color: var(--asa-white) !important;
+  white-space: nowrap;              /* stops "Contact" wrapping to a 2nd row */
+  padding: 0 .6em !important;
+}
+.main-header-menu .current-menu-item > .menu-link,
+.main-header-menu .menu-link:hover { color: #FFD3B8 !important; text-decoration: underline; text-underline-offset: .3em; }
+
+/* Translate button: move it off the menu, bottom-left, matching style */
+#glt-translate-trigger {
+  top: auto !important; right: auto !important;
+  bottom: 1.25rem !important; left: 1.25rem !important;
+  border-radius: 999px !important;
+  background: var(--asa-ink) !important;
+  box-shadow: 0 4px 14px rgba(0,0,0,.18) !important;
+  padding: .55em 1.1em !important;
+}
+#glt-translate-trigger .translate { font: 600 .95rem/1 var(--asa-sans) !important; color: #fff !important; }
+
+/* 9. Footer ----------------------------------------------------------- */
+.site-footer, .site-below-footer-wrap { background: var(--asa-ink) !important; border: 0 !important; }
+.site-footer, .site-footer p, .site-footer .ast-footer-copyright {
+  font-family: var(--asa-sans) !important; font-size: .95rem !important; color: #D7DDE4 !important;
+}
+.site-footer a { color: #FFFFFF !important; }
+#ast-scroll-top { background: var(--asa-orange) !important; border-radius: 999px !important; }
+
+/* 10. Homepage: the six link tiles ------------------------------------ */
+body.home .elementor img[src*="-150x150"] {
+  width: 96px !important; height: 96px !important; margin: 0 auto .5rem; border-radius: 0;
+}
+body.home .elementor .e-con:has(> .e-con > .elementor-widget-image img[src*="-150x150"]) {
+  flex-wrap: wrap !important; gap: 1rem !important;
+}
+body.home .elementor .e-con:has(> .elementor-widget-image img[src*="-150x150"]) {
+  flex: 1 1 240px !important; width: auto !important; max-width: none !important;
+  box-sizing: border-box;
+  background: var(--asa-white) !important;
+  border: 1px solid var(--asa-line);
+  border-radius: var(--asa-radius);
+  padding: 1.25rem !important;
+  transition: border-color .15s ease, transform .15s ease;
+}
+body.home .elementor .e-con:has(> .elementor-widget-image img[src*="-150x150"]):hover {
+  border-color: var(--asa-orange); transform: translateY(-2px);
+}
+
+/* 11. Learn More: show every flip box as a readable card (no hover needed –
+   hover does not work on phones or tablets) ------------------------- */
+.ufae-container .ufae-flipbox-item,
+.ufae-container .ufae-flipbox-inner,
+.ufae-container .ufae-flipbox-inner-overlay {
+  height: auto !important; min-height: 0 !important;
+  transform: none !important; perspective: none !important;
+}
+.ufae-container .ufae-flipbox-front,
+.ufae-container .ufae-flipbox-back {
+  position: static !important; transform: none !important;
+  backface-visibility: visible !important; -webkit-backface-visibility: visible !important;
+  height: auto !important; min-height: 0 !important; opacity: 1 !important; visibility: visible !important;
+  background: none !important;
+}
+.ufae-container .ufae-flipbox-front,
+.ufae-container .ufae-flipbox-back { padding: 0 !important; display: block !important; }
+.ufae-container .ufae-flipbox-content { display: block !important; }
+.ufae-container .ufae-flipbox-item {
+  padding: 0 !important;
+  background: var(--asa-white) !important;
+  border: 1px solid var(--asa-line);
+  border-left: 5px solid var(--asa-orange);
+  border-radius: var(--asa-radius);
+  margin-bottom: 1rem;
+}
+.ufae-container .ufae-flipbox-content-overlay { background: none !important; padding: 0 !important; }
+.ufae-container .ufae-flipbox-front .ufae-flipbox-content { padding: 1.5rem 1.75rem .25rem !important; text-align: left !important; }
+.ufae-container .ufae-flipbox-back  .ufae-flipbox-content { padding: 0 1.75rem 1.5rem !important; text-align: left !important; }
+.ufae-container .ufae-title {
+  font-family: var(--asa-serif) !important; font-size: 1.35rem !important; font-weight: 700 !important;
+  color: var(--asa-ink) !important; margin: 0 !important;
+}
+.ufae-container .ufae-desc {
+  font-family: var(--asa-sans) !important; font-size: 1.1875rem !important; line-height: 1.6 !important;
+  color: var(--asa-text) !important; margin: 0 !important;
+}
+
+/* 12. Quiz (Quiz Maker plugin) ---------------------------------------- */
+body [id^="ays-quiz-container"] {
+  width: 100% !important; max-width: 760px !important; min-height: 0 !important;
+  margin: 0 auto !important; border: 1px solid var(--asa-line) !important;
+  box-shadow: none !important; border-radius: var(--asa-radius) !important;
+}
+body [id^="ays-quiz-container"] div.step { min-height: 0 !important; }
+body [id^="ays-quiz-container"],
+body [id^="ays-quiz-container"] p,
+body [id^="ays-quiz-container"] label,
+body [id^="ays-quiz-container"] .ays_quiz_question,
+body [id^="ays-quiz-container"] .ays_quiz_question p {
+  font-family: var(--asa-sans) !important; font-size: 1.15rem !important; color: var(--asa-text) !important;
+}
+body [id^="ays-quiz-container"] .ays-fs-title,
+body [id^="ays-quiz-container"] .ays_quiz_question p { font-family: var(--asa-serif) !important; color: var(--asa-ink) !important; font-weight: 700 !important; }
+body [id^="ays-quiz-container"] label[for^="ays-answer-"] { border-radius: 8px !important; }
+
+/* 13. Contact form (WPForms) ----------------------------------------- */
+.wpforms-container input[type="text"],
+.wpforms-container input[type="email"],
+.wpforms-container textarea {
+  font: 400 1.1rem/1.4 var(--asa-sans) !important;
+  border: 1px solid #B9B1A5 !important; border-radius: 8px !important;
+  padding: .7em .85em !important; max-width: 100% !important;
+}
+.wpforms-container input:focus, .wpforms-container textarea:focus {
+  border-color: var(--asa-orange) !important; outline: 2px solid rgba(217,83,30,.25); outline-offset: 1px;
+}
+.wpforms-container .wpforms-field-label { font: 600 1.05rem/1.3 var(--asa-sans) !important; color: var(--asa-ink) !important; }
+
+/* 14. About page: the two "link in bio" cards ------------------------- */
+body .e-link-in-bio { background: var(--asa-white) !important; border: 1px solid var(--asa-line); border-radius: var(--asa-radius); }
+body .e-link-in-bio__bg, body .e-link-in-bio__bg-overlay { display: none !important; }
+body .e-link-in-bio__icon-svg svg { fill: var(--asa-ink) !important; }
+
+/* 15. Accessibility --------------------------------------------------- */
+body a:focus-visible, body button:focus-visible, body input:focus-visible {
+  outline: 3px solid var(--asa-orange) !important; outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; animation: none !important; }
+}
+
+/* 16. Phones ---------------------------------------------------------- */
+@media (max-width: 767px) {
+  body,
+  body .elementor p,
+  body .elementor li { font-size: 1.125rem !important; }
+  body .elementor > .e-con { padding-left: 1.1rem !important; padding-right: 1.1rem !important; }
+  /* Text-beside-image rows stack instead of squeezing the text */
+  body .elementor .e-con:has(> .elementor-widget-image):has(> .elementor-widget-text-editor),
+  body .elementor .e-con:has(> .e-con > :is(.e-image-base, .elementor-widget-image)):not(:has(img[src*="-150x150"])) {
+    flex-direction: column !important; align-items: stretch !important;
+  }
+  body .elementor .e-con:has(> .elementor-widget-image):has(> .elementor-widget-text-editor) > *,
+  body .elementor .e-con:has(> .e-con > :is(.e-image-base, .elementor-widget-image)):not(:has(img[src*="-150x150"])) > * {
+    width: 100% !important; max-width: 100% !important;
+  }
+  /* Long centred paragraphs are hard to read on a phone */
+  body .elementor .elementor-widget-text-editor, body .elementor .elementor-widget-text-editor p { text-align: left !important; }
+  /* Homepage tiles: two per row, smaller icons */
+  body.home .elementor .e-con:has(> .elementor-widget-image img[src*="-150x150"]) { flex: 1 1 140px !important; padding: 1rem .75rem !important; }
+  body.home .elementor img[src*="-150x150"] { width: 64px !important; height: 64px !important; }
+  body.home .elementor .e-con:has(> .elementor-widget-image img[src*="-150x150"]) :is(h2,h3,a) { font-size: 1.1rem !important; }
+  #glt-translate-trigger { bottom: .75rem !important; left: .75rem !important; }
+}
